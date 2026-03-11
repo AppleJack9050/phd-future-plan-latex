@@ -1,0 +1,51 @@
+\chapter{Research Plan}\label{chap:progress}
+\section{Future Work Plan}
+
+\begin{table}
+\centering
+\caption{Summary of planned research tasks, outputs, and their corresponding research questions (RQs).}
+\begin{tabular}{p{0.8cm} p{4cm} p{3cm} p{4cm} p{2cm}}
+\toprule
+\textsf{Task} & \textsf{Focus / Title} & \textsf{Timeline} & \textsf{Planned Output / Venue} & \textsf{Addressed RQs} \\
+\midrule
+1 & Extension and Refinement of the Parallelized Reconstruction Pipeline & Mar 2026 -- Dec 2026 & First publication on scalable parallel reconstruction & RQ1 \\
+\addlinespace
+2 & Robust Reconstruction Across Heterogeneous Geographic Environments & Jan 2027 -- Sep 2027 & Second publication on reconstruction robustness & RQ2 \\
+\addlinespace
+3 & Autonomous Reconstruction Workflow & Oct 2027 -- Mar 2028 & Third publication on autonomous reconstruction systems & RQ3 \\
+\addlinespace
+4 & GIS Validation and Thesis Completion & Apr 2028 -- Aug 2028 & GIS-oriented validation study and PhD thesis submission & RQ1--RQ3 integration \\
+\bottomrule
+\end{tabular}
+\label{tab:research_plan}
+\end{table}
+
+The forthcoming research period, from March 2026 to August 2028, will concentrate on advancing a parallelized and increasingly autonomous 3D reconstruction framework for geospatial applications. Building on the current case-study results, the work will progress from computational acceleration and modular pipeline refinement, to robustness across heterogeneous environments, to autonomous workflow control, and finally to GIS-oriented validation and thesis completion. A summary of the planned research tasks, their expected outputs, and their relationship to the research questions is presented in Table~\ref{tab:research_plan}.
+
+\textbf{1. Extension and Refinement of the Parallelized Reconstruction Pipeline (March 2026 -- December 2026)}\\
+This phase will focus on extending the current implementation toward a comprehensive parallelized reconstruction framework. Building on the existing case-study results, the workflow will be reorganized into modular computational components with explicitly defined data dependencies so that the major stages of reconstruction can be coordinated more efficiently. Particular attention will be given to feature detection and image matching, camera pose estimation and bundle adjustment, dense depth estimation or multi-view stereo reconstruction, and point cloud fusion and surface reconstruction. In addition to improving the parallel execution of individual stages, this work will address the coordination between modules to ensure stable workflow execution and consistent reconstruction outputs. Experimental evaluation will examine reductions in end-to-end processing time while verifying that geometric accuracy and spatial consistency are preserved. The expected outcomes of this phase include a refined parallelized reconstruction pipeline and the preparation of a first publication on scalable parallel reconstruction.
+
+This task directly addresses RQ1 by establishing the computational foundation for efficient large-scale reconstruction.\\[1em]
+
+\textbf{2. Robust Reconstruction Across Heterogeneous Geographic Environments (January 2027 -- September 2027)}\\
+The second research phase will investigate how the reconstruction framework can be made reliable across diverse geographic environments and acquisition conditions. A heterogeneous dataset will be assembled to represent urban scenes, natural terrain, vegetation-rich areas, and settings with varying image texture and illumination characteristics. The reconstruction pipeline will then be enhanced through adaptive feature matching, robust geometric estimation with outlier filtering, multi-scale reconstruction strategies, and methods that maintain spatial consistency across reconstruction regions. Performance will be assessed using positional accuracy, reconstruction completeness, and surface noise characteristics in order to determine how well the framework generalizes across these different conditions. This phase is expected to demonstrate that the reconstruction framework can operate more reliably across heterogeneous geographic contexts and will support a second publication on reconstruction robustness.
+
+This task directly addresses RQ2 by evaluating and improving reconstruction reliability across heterogeneous geographic environments.\\[1em]
+
+\textbf{3. Autonomous Reconstruction Workflow (October 2027 -- March 2028)}\\
+The third phase will focus on increasing the operational autonomy of the reconstruction system. Since many reconstruction workflows still rely on manual parameter tuning and expert supervision, the proposed framework will incorporate mechanisms that automatically estimate reconstruction parameters from input-data characteristics and adaptively select appropriate reconstruction strategies during processing. Additional work will develop automated monitoring of reconstruction quality together with methods for detecting and correcting failures while the workflow is running. Through these developments, the system will move toward minimal operator intervention while maintaining reliable reconstruction results. The expected output of this phase is a third publication centered on autonomous reconstruction systems.
+
+This task directly addresses RQ3 by developing adaptive and self-regulating mechanisms for autonomous reconstruction.\\[1em]
+
+\textbf{4. GIS Validation and Thesis Completion (April 2028 -- August 2028)}\\
+The final phase will evaluate the suitability of the reconstructed 3D outputs for downstream GIS analysis and consolidate the overall contributions into the doctoral thesis. The resulting datasets will be examined in the context of terrain modelling and digital surface model generation, volumetric analysis, spatial feature extraction, and environmental and spatial monitoring applications. Evaluation will focus on geometric accuracy, spatial consistency, and compatibility with GIS systems so that the practical utility of the reconstruction outputs can be established beyond the reconstruction pipeline itself. During the same period, the proposed framework, experimental findings, and methodological contributions will be synthesized into the final thesis, with revisions and submission completed before the planned graduation in August 2028. This final phase therefore serves as the validation and integration stage for the preceding research questions rather than introducing a separate new question.
+
+\section{Future Vision: Towards Scalable, Autonomous, and GIS-Ready 3D Reconstruction}
+
+If RQ1--RQ3 are successfully addressed, this PhD will deliver a scalable, robust, and increasingly autonomous reconstruction framework for geospatial computing. Beyond improving computational efficiency alone, the broader contribution of the work will be to make high-quality 3D reconstruction more dependable across varied landscapes, acquisition conditions, and operational settings.
+
+Such a framework has clear relevance for broader GIS and spatial-analysis workflows. Reliable reconstruction outputs can support terrain modelling, environmental assessment, infrastructure monitoring, and feature extraction tasks in a form that is more readily integrated with spatial data management and analysis systems. In this sense, the research moves from a reconstruction problem toward a more general foundation for downstream geospatial reasoning.
+
+The autonomy developed in the later stages of the project is particularly important for larger-scale mapping and monitoring scenarios. By reducing reliance on manual configuration and expert intervention, the framework could support more continuous and repeatable processing pipelines for applications such as regional surveying, change detection, and digital-twin development, where large data volumes and frequent updates make manual oversight increasingly impractical.
+
+Looking beyond the PhD, a natural extension of this work would be to integrate real-time data ingestion, broader distributed processing strategies, and tighter coupling with GIS-driven decision-support systems. These directions would build on the methodological foundation established in this thesis while remaining grounded in the practical requirements of scalable spatial analysis and geospatial information workflows.

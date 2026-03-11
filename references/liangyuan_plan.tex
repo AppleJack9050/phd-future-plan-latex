@@ -1,0 +1,98 @@
+\chapter{Research Plan}\label{chap:progress}
+\section{Future Work Plan}
+
+\begin{figure}[htbp]
+    \centering
+    % 调整宽度以适应页面，可根据需要改为 \textwidth 或 0.9\textwidth
+    \includegraphics[width=\textwidth]{pictures/PhD_Gantt_Dec2025-Oct2027_v3.png}
+    \caption{Gantt chart of the planned PhD research activities (December 2025 – October 2027). 
+    Research tasks (1–4) address specific research questions (RQs) and conclude by March 2027, 
+    followed by a dedicated thesis-writing phase (April–October 2027). 
+    Key milestones include submissions to \textbf{MICCAI 2026}, \textbf{MIDL/IPMI 2027}, 
+    the \textbf{Interpretability Journal Article}, and \textbf{MICCAI 2027}.}
+    \label{fig:gantt_plan}
+\end{figure}
+
+
+\begin{table}
+\centering
+\caption{Summary of planned research tasks, outputs, and their corresponding research questions (RQs).}
+\begin{tabular}{p{0.8cm} p{4cm} p{3cm} p{4cm} p{2cm}}
+\toprule
+\textsf{Task} & \textsf{Focus / Title} & \textsf{Timeline} & \textsf{Planned Output / Venue} & \textsf{Addressed RQs} \\
+\midrule
+1 & Systematic Comparison of Multimodal Fusion Strategies (Radiomics + CT) & Dec 2025 -- Feb 2026 & MICCAI 2026 (Full paper submission Feb 2026) & RQ1, RQ2 \\
+\addlinespace
+2 & VLM-based Feature Fusion & Feb 2026 -- Jun 2026 & MIDL 2027 or IPMI 2027 & RQ2, RQ3 \\
+\addlinespace
+3 & Metadata Integration and Comprehensive Benchmarking & Jun 2026 -- Dec 2026 & MICCAI 2027 (Submission Mar 2027) & RQ3 \\
+\addlinespace
+4 & Interpretability and Expert Evaluation & Dec 2026 -- Mar 2027 & Journal submission on model interpretability & RQ4 \\
+\addlinespace
+5 & Thesis Writing and Submission & Mar 2027 -- Oct 2027 & PhD Thesis &  \\
+\bottomrule
+\end{tabular}
+\label{tab:research_plan}
+\end{table}
+
+The forthcoming research period, from December 2025 to October 2027, will concentrate on advancing multimodal fusion and interpretability methods for 3D CT-based renal tumour classification. A visual summary of the timeline and planned milestones is shown in Figure~\ref{fig:gantt_plan}.
+The external validation dataset (TCIA–KIRC) is already available and will be consistently used to ensure
+reproducibility and generalisability. Since the adaptation of the 2D fusion framework to 3D CT has been completed, the remaining work focuses on comparing fusion strategies, developing advanced vision–language and metadata-based fusion models, and performing interpretability studies. All experimental work will conclude by March 2027, reserving April – October 2027 exclusively for thesis writing. A summary of the planned research tasks, their expected outputs, and the corresponding research questions is presented in Table~\ref{tab:research_plan}.
+
+
+
+\textbf{1. Systematic Comparison of Multimodal Fusion Strategies (Radiomics + CT) (December 2025 – February 2026)}\\
+This phase will perform a comprehensive comparison of multimodal fusion architectures combining radiomics and deep CT representations. 
+Several paradigms, including early, attention-based intermediate, and late fusion, will be evaluated using the KiTS23 dataset and externally validated on TCIA–KIRC. 
+Model architectures will be standardised with consistent training protocols to ensure comparability, and statistical significance testing (e.g., paired t-tests, DeLong’s test) will be applied to evaluate performance differences across fusion methods. 
+Quantitative performance will be measured using metrics such as AUC, accuracy, sensitivity, specificity, and cross-dataset generalisability, while calibration and uncertainty estimation will also be examined to assess model reliability. 
+The findings will be prepared for submission to \textbf{MICCAI 2026} (full paper deadline February 2026; conference October 2026), representing the first major dissemination of the multimodal framework results. 
+
+This task directly addresses RQ1 and RQ2 by identifying optimal multimodal fusion strategies that most effectively combine radiomic and deep visual representations for renal tumour classification.\\[1em]
+
+\textbf{2. VLM-based Feature Fusion (February 2026 – June 2026)}\\
+Building on the comparative analysis, this task will investigate advanced VLM-based multimodal fusion. Radiomic features will be converted into descriptive textual prompts capturing tumour morphology, intensity, and heterogeneity, and these will be co-encoded with volumetric CT data using pretrained medical VLMs such as BioMedCLIP and MedCLIP. Further experiments will examine the effects of prompt engineering and fine-tuning strategies on cross-modal representation learning. The performance of VLM-driven fusion will be benchmarked against conventional numerical fusion, supported by quantitative and qualitative evaluations to assess interpretability and clinical coherence. The resulting work is intended for submission to \textbf{MIDL 2027} or \textbf{IPMI 2027}. 
+
+This task directly addresses RQ2 and RQ3 by developing semantically aligned multimodal representations that improve model robustness and interpretability across imaging modalities.
+
+
+\textbf{3. Metadata Integration and Comprehensive Benchmarking (June 2026 – December 2026)}\\
+This stage will incorporate patient metadata into the multimodal fusion framework to enrich contextual understanding and improve predictive performance. Different integration strategies will be examined. In one approach, metadata will be embedded using tabular encoders and fused with the joint radiomic–CT representation via concatenation or attention-based mechanisms. Alternatively, selected metadata variables will be converted into natural-language descriptions (e.g., “a 65-year-old male patient with a left-sided tumour”) and injected into the vision–language fusion pipeline to evaluate whether semantically aligned metadata improves interpretability and decision consistency. Cross-validation and ablation studies will quantify the individual contribution of each information source.
+
+Benchmarking will compare five model classes: a radiomics-only ML baseline; a CT-only DL model; a radiomics–CT fusion model; a VLM-based multimodal fusion framework; and a tri-modal system integrating radiomics, CT imaging, and patient metadata. This comprehensive comparison will provide insights into the relative advantages of classical, unimodal, and multimodal approaches. Results will be prepared for a \textbf{MICCAI 2027} submission (estimated deadline March 2027; conference October 2027), forming a key milestone for the multimodal learning component of the project. 
+
+This task directly addresses RQ3 by assessing how the inclusion and semantic encoding of metadata enhance model accuracy, contextual understanding, and generalisability within a unified benchmarking framework.
+
+\textbf{4. Interpretability and Expert Evaluation (December 2026 – March 2027)}\\
+Before thesis writing commences, the interpretability of the best-performing multimodal models will be rigorously examined. 
+Rather than relying primarily on post-hoc explanation tools, interpretability will be achieved by visualising the contribution and influence of radiomic and metadata features within the decision-making process. 
+Feature attribution will be evaluated intrinsically through the model’s fusion attention maps, weighting coefficients, and latent-space activations that reflect the importance of different modalities. 
+For metadata-augmented and VLM-based models, visualisation will focus on how contextual variables or textual descriptions guide the final predictions. 
+Representative cases will be qualitatively assessed by expert radiologists to evaluate the clinical plausibility of the model’s reasoning and the correspondence between salient features and radiological criteria. 
+The outcomes of this phase will form the basis of a journal submission dedicated to interpretable and clinically transparent multimodal AI for renal imaging. 
+
+This task directly addresses RQ4 by investigating the intrinsic interpretability of multimodal fusion models and validating whether the identified radiomics and metadata contributions align with expert radiological reasoning.
+
+\textbf{5. Thesis Writing (March 2027 – October 2027)}\\
+The final six months will be dedicated to thesis preparation and submission. All experimental findings, benchmarking results, and interpretability analyses will be synthesised into a cohesive dissertation. Writing efforts will focus on integrating the theoretical framework, methodological developments, and empirical evidence into a unified narrative, with supervisory feedback and internal review used to refine clarity, structure, and academic quality. This phase consolidates the outcomes of RQ1–RQ4 into a coherent doctoral thesis that articulates the theoretical and methodological contributions of the project.
+
+
+
+
+
+% \section{Modules Undertaken}
+
+% The 35 ECTS credits completed include: COMP50060 (ML-Labs Boot Camp, 10 ECTS), EEEN40660 (Experimental Design and Statistics, 5 ECTS), COMP47980 (Generative AI: Language Models, 5 ECTS), COMP47590 (Advanced Machine Learning, 5 ECTS), and COMP50080 (ML-Labs Summer School, 2024 and 2025, 5 ECTS each).
+
+\section{Future Vision: Towards Immersive and Interpretable Clinical AI}
+
+
+If RQs 1–4 are successfully addressed, this PhD will deliver a reproducible and interpretable multimodal AI framework for renal tumour analysis. Beyond improving algorithmic performance, the broader ambition of this work is to reshape how clinicians perceive, interact with, and understand complex medical data.
+
+Immersive technologies such as virtual reality (VR) represent a natural extension of multimodal AI. By transforming volumetric CT data and radiomics-informed segmentations into interactive 3D representations, VR can offer clinicians an intuitive spatial understanding of tumour morphology and its anatomical context~\cite{VRMed}. Moving from conventional 2D slices to immersive 3D exploration can enhance surgical planning, education, and multidisciplinary collaboration, effectively bridging quantitative AI predictions with human spatial reasoning.
+
+The interpretability agenda of this thesis, linking radiomics features, deep representations, and patient metadata, aligns closely with such immersive environments. VR platforms could dynamically highlight radiomic signatures, visualise texture heterogeneity, and display AI explanations directly within the 3D tumour model. This would allow clinicians not only to observe tumour structure but also to understand the rationale behind AI-driven classifications in real time.
+
+Achieving the RQs will therefore provide the technical and conceptual foundation for an immersive clinical AI system. A subsequent postdoctoral programme could integrate the developed multimodal models into VR interfaces, enabling interactive interpretability and shifting the contribution of this research from analytical modelling to experiential clinical insight.
+
+In essence, this work lays the groundwork for a future in which multimodal AI and VR coexist within a unified clinical interface. Such an environment could transform decision-making, medical training, and patient communication by allowing human expertise and machine intelligence to converge in the same immersive space.

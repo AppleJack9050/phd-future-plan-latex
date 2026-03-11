@@ -1,0 +1,6 @@
+interface:
+  display_name: "PhD Future Plan LaTeX"
+  short_description: "Draft PhD future-plan LaTeX files"
+
+policy:
+  allow_implicit_invocation: false
